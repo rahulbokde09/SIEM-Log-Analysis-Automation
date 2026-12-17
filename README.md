@@ -13,9 +13,6 @@
 ## 📌 Project Overview
 
 A modular, lightweight Security Information and Event Management (SIEM)...
-
-A modular, lightweight Security Information and Event Management (SIEM) log parser and threat detection engine written in Python. This tool parses authentication logs, web server logs, and general system logs to discover anomalies, audit access, and trigger real-time alerts.
-
 ---
 
 ## Key Features
