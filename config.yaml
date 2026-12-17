@@ -1,0 +1,64 @@
+# SIEM Log Analysis Automation Configuration
+
+# Threat Detection Rules Configuration
+rules:
+  # Linux Authentication Brute Force Detection
+  brute_force:
+    enabled: true
+    max_failed_attempts: 5      # Alert if failed attempts exceed this limit
+    window_seconds: 60          # Time window in seconds to monitor failed attempts
+
+  # Access to sensitive web paths/files
+  sensitive_access:
+    enabled: true
+    paths:
+      - "/.env"
+      - "/.git"
+      - "/wp-admin"
+      - "/etc/passwd"
+      - "/config.php"
+      - "/administrator"
+      - "/db_backup"
+      - "/wp-config.php"
+      - "/config/databases.yml"
+      - "/id_rsa"
+      - "/shadow"
+
+  # Web attack signature regexes (SQLi, XSS, Path Traversal, Command Injection)
+  injection_detection:
+    enabled: true
+    signatures:
+      sqli: "(?i)(union\\s+select|select\\s+.*\\s+from|insert\\s+into|update\\s+.*\\s+set|delete\\s+from|drop\\s+table|'\\s*or\\s*'\\d+=\\d+)"
+      xss: "(?i)(<script>|javascript:|onerror=|onload=|document\\.cookie|alert\\()"
+      path_traversal: "(?i)(\\.\\./|\\.\\.\\\\|/etc/passwd|/boot\\.ini|/win\\.ini)"
+      cmd_injection: "(?i)(;\\s*cat\\s+|;\\s*ls\\s+|;\\s*id\\s+|;\\s*whoami\\s+|\\|\\s*whoami|\\|\\s*id|`\\s*whoami\\s*`)"
+
+  # Excessive HTTP Error Spike Detection
+  error_rate_spike:
+    enabled: true
+    max_errors: 10              # Alert if an IP triggers this many error responses
+    window_seconds: 60          # Within this time frame
+    status_codes:               # Status codes treated as errors for security assessment
+      - 400
+      - 401
+      - 403
+      - 404
+      - 500
+
+  # Privilege Escalation (Sudo actions, direct root logins)
+  privilege_escalation:
+    enabled: true
+
+# Alert Notification Destinations
+notifications:
+  # Path to write triggered alerts to a local SIEM alert log file
+  alert_log_file: "alerts.log"
+  
+  # Print alerts to stdout/stderr in the terminal
+  console_alerts: true
+  
+  # Configuration for external messaging integrations (e.g. Slack, Teams, Discord Webhooks)
+  webhook:
+    enabled: false
+    url: "YOUR_SLACK_WEBHOOK_URL_HERE"
+    provider: "slack" # can be 'slack', 'discord', or 'generic'

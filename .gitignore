@@ -1,0 +1,29 @@
+# Python Virtual Environments
+venv/
+.venv/
+env/
+ENV/
+
+# Python Cache & Bytecode
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Temporary Generated Mock Log Files (for local testing)
+
+
+# Triggered Security Alert Logs
+
+
+# Generated Audit Reports (HTML dashboards & JSON dumps)
+
+
+# IDE Settings
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp

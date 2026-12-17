@@ -1,0 +1,5 @@
+Dec 17 08:37:43 sec-prod-srv01 dhclient[921]: DHCPREQUEST on eth0 to 192.168.1.1 port 67
+Dec 17 08:37:43 sec-prod-srv01 dhclient[921]: DHCPACK from 192.168.1.1
+<34>1 2026-12-17T08:40:43.464729Z sec-prod-srv01 systemd 1 - - Started Periodic Command Scheduler.
+Dec 17 08:50:43 sec-prod-srv01 cron[881]: unable to read cron table for user mail: permission denied
+<27>1 2026-12-17T09:05:43.464729Z sec-prod-srv01 postgres[441] DB-881 - Failed to start database cluster: lock file exists.

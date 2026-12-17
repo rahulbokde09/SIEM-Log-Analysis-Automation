@@ -1,0 +1,488 @@
+{
+    "metadata": {
+        "generated_at": "2026-12-17T09:37:12.609782",
+        "tool": "SIEM Log Analysis Automation"
+    },
+    "summary_statistics": {
+        "total_lines": 94,
+        "total_events": 93,
+        "severity_counts": {
+            "CRITICAL": 3,
+            "HIGH": 4,
+            "MEDIUM": 12,
+            "LOW": 0,
+            "NOTICE": 0,
+            "INFO": 0,
+            "DEBUG": 0
+        }
+    },
+    "alerts_triggered": [
+        {
+            "timestamp": "2026-12-17T08:43:43",
+            "rule_name": "SudoRootExecution",
+            "severity": "MEDIUM",
+            "source_ip": "unknown_ip",
+            "user": "nur",
+            "message": "User 'nur' executed privileged command via sudo as root: /usr/bin/apt-get update",
+            "event_details": {
+                "timestamp": "2026-12-17T08:43:43",
+                "ip_address": null,
+                "user": "nur",
+                "severity": "NOTICE",
+                "event_type": "auth",
+                "message": "User 'nur' executed command via sudo as 'root': /usr/bin/apt-get update",
+                "raw_line": "Dec 17 08:43:43 sec-prod-srv01 sudo:    nur : TTY=pts/1 ; PWD=/home/nur ; USER=root ; COMMAND=/usr/bin/apt-get update",
+                "extra": {
+                    "service": "sudo",
+                    "hostname": "sec-prod-srv01",
+                    "sudo_target_user": "root",
+                    "sudo_command": "/usr/bin/apt-get update",
+                    "sudo_pwd": "/home/nur"
+                }
+            }
+        },
+        {
+            "timestamp": "2026-12-17T08:46:43",
+            "rule_name": "SudoRootExecution",
+            "severity": "MEDIUM",
+            "source_ip": "unknown_ip",
+            "user": "nur",
+            "message": "User 'nur' executed privileged command via sudo as root: /usr/bin/cat /etc/shadow",
+            "event_details": {
+                "timestamp": "2026-12-17T08:46:43",
+                "ip_address": null,
+                "user": "nur",
+                "severity": "NOTICE",
+                "event_type": "auth",
+                "message": "User 'nur' executed command via sudo as 'root': /usr/bin/cat /etc/shadow",
+                "raw_line": "Dec 17 08:46:43 sec-prod-srv01 sudo:    nur : TTY=pts/1 ; PWD=/home/nur ; USER=root ; COMMAND=/usr/bin/cat /etc/shadow",
+                "extra": {
+                    "service": "sudo",
+                    "hostname": "sec-prod-srv01",
+                    "sudo_target_user": "root",
+                    "sudo_command": "/usr/bin/cat /etc/shadow",
+                    "sudo_pwd": "/home/nur"
+                }
+            }
+        },
+        {
+            "timestamp": "2026-12-17T08:50:43",
+            "rule_name": "DirectRootLogin",
+            "severity": "CRITICAL",
+            "source_ip": "198.51.100.80",
+            "user": "root",
+            "message": "Successful direct SSH root login from 198.51.100.80 - highly suspicious operational event.",
+            "event_details": {
+                "timestamp": "2026-12-17T08:50:43",
+                "ip_address": "198.51.100.80",
+                "user": "root",
+                "severity": "INFO",
+                "event_type": "auth",
+                "message": "Successful login for user 'root' from 198.51.100.80",
+                "raw_line": "Dec 17 08:50:43 sec-prod-srv01 sshd[11200]: Accepted password for root from 198.51.100.80 port 41234 ssh2",
+                "extra": {
+                    "service": "sshd[11200]",
+                    "hostname": "sec-prod-srv01",
+                    "auth_status": "success",
+                    "port": "41234"
+                }
+            }
+        },
+        {
+            "timestamp": "2026-12-17T09:00:50",
+            "rule_name": "BruteForceDetected",
+            "severity": "HIGH",
+            "source_ip": "198.51.100.42",
+            "user": "admin",
+            "message": "Brute force SSH pattern detected from 198.51.100.42 for user 'admin' (5 failed attempts within 60s).",
+            "event_details": {
+                "timestamp": "2026-12-17T09:00:50",
+                "ip_address": "198.51.100.42",
+                "user": "admin",
+                "severity": "WARNING",
+                "event_type": "auth",
+                "message": "Connection attempt with invalid user 'admin' from 198.51.100.42",
+                "raw_line": "Dec 17 09:00:50 sec-prod-srv01 sshd[12003]: Invalid user admin from 198.51.100.42 port 49123",
+                "extra": {
+                    "service": "sshd[12003]",
+                    "hostname": "sec-prod-srv01",
+                    "auth_status": "invalid_user",
+                    "port": "49123"
+                }
+            }
+        },
+        {
+            "timestamp": "2026-12-17T09:00:58",
+            "rule_name": "DirectRootLogin",
+            "severity": "CRITICAL",
+            "source_ip": "198.51.100.42",
+            "user": "root",
+            "message": "Successful direct SSH root login from 198.51.100.42 - highly suspicious operational event.",
+            "event_details": {
+                "timestamp": "2026-12-17T09:00:58",
+                "ip_address": "198.51.100.42",
+                "user": "root",
+                "severity": "INFO",
+                "event_type": "auth",
+                "message": "Successful login for user 'root' from 198.51.100.42",
+                "raw_line": "Dec 17 09:00:58 sec-prod-srv01 sshd[12010]: Accepted password for root from 198.51.100.42 port 49130 ssh2",
+                "extra": {
+                    "service": "sshd[12010]",
+                    "hostname": "sec-prod-srv01",
+                    "auth_status": "success",
+                    "port": "49130"
+                }
+            }
+        },
+        {
+            "timestamp": "2026-12-17T08:54:08",
+            "rule_name": "WebAttackAttempt",
+            "severity": "CRITICAL",
+            "source_ip": "198.51.100.42",
+            "user": "unknown_user",
+            "message": "Web injection attack payload (SQLI) detected in request path: /items?id=1 UNION SELECT null,username,password FROM users (HTTP Status 200)",
+            "event_details": {
+                "timestamp": "2026-12-17T08:54:08",
+                "ip_address": "198.51.100.42",
+                "user": null,
+                "severity": "INFO",
+                "event_type": "web",
+                "message": "Web request: GET /items?id=1 UNION SELECT null,username,password FROM users - Status: 200",
+                "raw_line": "198.51.100.42 - - [17/Dec/2026:08:54:08 +0300] \"GET /items?id=1%20UNION%20SELECT%20null,username,password%20FROM%20users HTTP/1.1\" 200 4521 \"http://attacker-site.com/\" \"Mozilla/5.0 (X11; Linux x86_64; rv:109.0) Gecko/20100101 Firefox/119.0\"",
+                "extra": {
+                    "method": "GET",
+                    "path": "/items?id=1 UNION SELECT null,username,password FROM users",
+                    "status_code": 200,
+                    "bytes_sent": 4521,
+                    "referrer": "http://attacker-site.com/",
+                    "user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:109.0) Gecko/20100101 Firefox/119.0"
+                }
+            }
+        },
+        {
+            "timestamp": "2026-12-17T08:55:08",
+            "rule_name": "WebAttackAttempt",
+            "severity": "HIGH",
+            "source_ip": "203.0.113.88",
+            "user": "unknown_user",
+            "message": "Web injection attack payload (PATH_TRAVERSAL) detected in request path: /view_file.php?file=../../../../etc/passwd (HTTP Status 404)",
+            "event_details": {
+                "timestamp": "2026-12-17T08:55:08",
+                "ip_address": "203.0.113.88",
+                "user": null,
+                "severity": "WARNING",
+                "event_type": "web",
+                "message": "Web request: GET /view_file.php?file=../../../../etc/passwd - Status: 404",
+                "raw_line": "203.0.113.88 - - [17/Dec/2026:08:55:08 +0300] \"GET /view_file.php?file=../../../../etc/passwd HTTP/1.1\" 404 152 \"-\" \"Mozilla/5.0 (X11; Linux x86_64; rv:109.0) Gecko/20100101 Firefox/119.0\"",
+                "extra": {
+                    "method": "GET",
+                    "path": "/view_file.php?file=../../../../etc/passwd",
+                    "status_code": 404,
+                    "bytes_sent": 152,
+                    "referrer": "-",
+                    "user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:109.0) Gecko/20100101 Firefox/119.0"
+                }
+            }
+        },
+        {
+            "timestamp": "2026-12-17T08:55:08",
+            "rule_name": "SensitiveAccessAttempt",
+            "severity": "MEDIUM",
+            "source_ip": "203.0.113.88",
+            "user": "unknown_user",
+            "message": "Access attempt to sensitive resource/directory: /view_file.php?file=../../../../etc/passwd (HTTP Status 404)",
+            "event_details": {
+                "timestamp": "2026-12-17T08:55:08",
+                "ip_address": "203.0.113.88",
+                "user": null,
+                "severity": "WARNING",
+                "event_type": "web",
+                "message": "Web request: GET /view_file.php?file=../../../../etc/passwd - Status: 404",
+                "raw_line": "203.0.113.88 - - [17/Dec/2026:08:55:08 +0300] \"GET /view_file.php?file=../../../../etc/passwd HTTP/1.1\" 404 152 \"-\" \"Mozilla/5.0 (X11; Linux x86_64; rv:109.0) Gecko/20100101 Firefox/119.0\"",
+                "extra": {
+                    "method": "GET",
+                    "path": "/view_file.php?file=../../../../etc/passwd",
+                    "status_code": 404,
+                    "bytes_sent": 152,
+                    "referrer": "-",
+                    "user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:109.0) Gecko/20100101 Firefox/119.0"
+                }
+            }
+        },
+        {
+            "timestamp": "2026-12-17T08:56:08",
+            "rule_name": "SensitiveAccessAttempt",
+            "severity": "HIGH",
+            "source_ip": "203.0.113.88",
+            "user": "admin",
+            "message": "Access attempt to sensitive resource/directory: /wp-admin (HTTP Status 200)",
+            "event_details": {
+                "timestamp": "2026-12-17T08:56:08",
+                "ip_address": "203.0.113.88",
+                "user": "admin",
+                "severity": "INFO",
+                "event_type": "web",
+                "message": "Web request: GET /wp-admin - Status: 200",
+                "raw_line": "203.0.113.88 - admin [17/Dec/2026:08:56:08 +0300] \"GET /wp-admin HTTP/1.1\" 200 4210 \"-\" \"Mozilla/5.0 (X11; Linux x86_64; rv:109.0) Gecko/20100101 Firefox/119.0\"",
+                "extra": {
+                    "method": "GET",
+                    "path": "/wp-admin",
+                    "status_code": 200,
+                    "bytes_sent": 4210,
+                    "referrer": "-",
+                    "user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:109.0) Gecko/20100101 Firefox/119.0"
+                }
+            }
+        },
+        {
+            "timestamp": "2026-12-17T08:56:23",
+            "rule_name": "SensitiveAccessAttempt",
+            "severity": "MEDIUM",
+            "source_ip": "198.51.100.42",
+            "user": "unknown_user",
+            "message": "Access attempt to sensitive resource/directory: /.env (HTTP Status 403)",
+            "event_details": {
+                "timestamp": "2026-12-17T08:56:23",
+                "ip_address": "198.51.100.42",
+                "user": null,
+                "severity": "WARNING",
+                "event_type": "web",
+                "message": "Web request: GET /.env - Status: 403",
+                "raw_line": "198.51.100.42 - - [17/Dec/2026:08:56:23 +0300] \"GET /.env HTTP/1.1\" 403 50 \"-\" \"Mozilla/5.0 (X11; Linux x86_64; rv:109.0) Gecko/20100101 Firefox/119.0\"",
+                "extra": {
+                    "method": "GET",
+                    "path": "/.env",
+                    "status_code": 403,
+                    "bytes_sent": 50,
+                    "referrer": "-",
+                    "user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:109.0) Gecko/20100101 Firefox/119.0"
+                }
+            }
+        },
+        {
+            "timestamp": "2026-12-17T08:57:23",
+            "rule_name": "WebAttackAttempt",
+            "severity": "HIGH",
+            "source_ip": "203.0.113.88",
+            "user": "unknown_user",
+            "message": "Web injection attack payload (XSS) detected in request path: /search?query=<script>alert(document.cookie)</script> (HTTP Status 400)",
+            "event_details": {
+                "timestamp": "2026-12-17T08:57:23",
+                "ip_address": "203.0.113.88",
+                "user": null,
+                "severity": "WARNING",
+                "event_type": "web",
+                "message": "Web request: GET /search?query=<script>alert(document.cookie)</script> - Status: 400",
+                "raw_line": "203.0.113.88 - - [17/Dec/2026:08:57:23 +0300] \"GET /search?query=%3Cscript%3Ealert(document.cookie)%3C/script%3E HTTP/1.1\" 400 320 \"-\" \"Mozilla/5.0 (X11; Linux x86_64; rv:109.0) Gecko/20100101 Firefox/119.0\"",
+                "extra": {
+                    "method": "GET",
+                    "path": "/search?query=<script>alert(document.cookie)</script>",
+                    "status_code": 400,
+                    "bytes_sent": 320,
+                    "referrer": "-",
+                    "user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:109.0) Gecko/20100101 Firefox/119.0"
+                }
+            }
+        },
+        {
+            "timestamp": "2026-12-17T09:02:26",
+            "rule_name": "SensitiveAccessAttempt",
+            "severity": "MEDIUM",
+            "source_ip": "192.0.2.77",
+            "user": "unknown_user",
+            "message": "Access attempt to sensitive resource/directory: /config.php (HTTP Status 404)",
+            "event_details": {
+                "timestamp": "2026-12-17T09:02:26",
+                "ip_address": "192.0.2.77",
+                "user": null,
+                "severity": "WARNING",
+                "event_type": "web",
+                "message": "Web request: GET /config.php - Status: 404",
+                "raw_line": "192.0.2.77 - - [17/Dec/2026:09:02:26 +0300] \"GET /config.php HTTP/1.1\" 404 185 \"-\" \"gobuster/3.5.0\"",
+                "extra": {
+                    "method": "GET",
+                    "path": "/config.php",
+                    "status_code": 404,
+                    "bytes_sent": 185,
+                    "referrer": "-",
+                    "user_agent": "gobuster/3.5.0"
+                }
+            }
+        },
+        {
+            "timestamp": "2026-12-17T09:02:28",
+            "rule_name": "SensitiveAccessAttempt",
+            "severity": "MEDIUM",
+            "source_ip": "192.0.2.77",
+            "user": "unknown_user",
+            "message": "Access attempt to sensitive resource/directory: /.git (HTTP Status 404)",
+            "event_details": {
+                "timestamp": "2026-12-17T09:02:28",
+                "ip_address": "192.0.2.77",
+                "user": null,
+                "severity": "WARNING",
+                "event_type": "web",
+                "message": "Web request: GET /.git - Status: 404",
+                "raw_line": "192.0.2.77 - - [17/Dec/2026:09:02:28 +0300] \"GET /.git HTTP/1.1\" 404 185 \"-\" \"gobuster/3.5.0\"",
+                "extra": {
+                    "method": "GET",
+                    "path": "/.git",
+                    "status_code": 404,
+                    "bytes_sent": 185,
+                    "referrer": "-",
+                    "user_agent": "gobuster/3.5.0"
+                }
+            }
+        },
+        {
+            "timestamp": "2026-12-17T09:02:32",
+            "rule_name": "SensitiveAccessAttempt",
+            "severity": "MEDIUM",
+            "source_ip": "192.0.2.77",
+            "user": "unknown_user",
+            "message": "Access attempt to sensitive resource/directory: /config/databases.yml (HTTP Status 404)",
+            "event_details": {
+                "timestamp": "2026-12-17T09:02:32",
+                "ip_address": "192.0.2.77",
+                "user": null,
+                "severity": "WARNING",
+                "event_type": "web",
+                "message": "Web request: GET /config/databases.yml - Status: 404",
+                "raw_line": "192.0.2.77 - - [17/Dec/2026:09:02:32 +0300] \"GET /config/databases.yml HTTP/1.1\" 404 185 \"-\" \"gobuster/3.5.0\"",
+                "extra": {
+                    "method": "GET",
+                    "path": "/config/databases.yml",
+                    "status_code": 404,
+                    "bytes_sent": 185,
+                    "referrer": "-",
+                    "user_agent": "gobuster/3.5.0"
+                }
+            }
+        },
+        {
+            "timestamp": "2026-12-17T09:02:37",
+            "rule_name": "SensitiveAccessAttempt",
+            "severity": "MEDIUM",
+            "source_ip": "192.0.2.77",
+            "user": "unknown_user",
+            "message": "Access attempt to sensitive resource/directory: /administrator (HTTP Status 404)",
+            "event_details": {
+                "timestamp": "2026-12-17T09:02:37",
+                "ip_address": "192.0.2.77",
+                "user": null,
+                "severity": "WARNING",
+                "event_type": "web",
+                "message": "Web request: GET /administrator - Status: 404",
+                "raw_line": "192.0.2.77 - - [17/Dec/2026:09:02:37 +0300] \"GET /administrator HTTP/1.1\" 404 185 \"-\" \"gobuster/3.5.0\"",
+                "extra": {
+                    "method": "GET",
+                    "path": "/administrator",
+                    "status_code": 404,
+                    "bytes_sent": 185,
+                    "referrer": "-",
+                    "user_agent": "gobuster/3.5.0"
+                }
+            }
+        },
+        {
+            "timestamp": "2026-12-17T09:02:38",
+            "rule_name": "SensitiveAccessAttempt",
+            "severity": "MEDIUM",
+            "source_ip": "192.0.2.77",
+            "user": "unknown_user",
+            "message": "Access attempt to sensitive resource/directory: /db_backup (HTTP Status 404)",
+            "event_details": {
+                "timestamp": "2026-12-17T09:02:38",
+                "ip_address": "192.0.2.77",
+                "user": null,
+                "severity": "WARNING",
+                "event_type": "web",
+                "message": "Web request: GET /db_backup - Status: 404",
+                "raw_line": "192.0.2.77 - - [17/Dec/2026:09:02:38 +0300] \"GET /db_backup HTTP/1.1\" 404 185 \"-\" \"gobuster/3.5.0\"",
+                "extra": {
+                    "method": "GET",
+                    "path": "/db_backup",
+                    "status_code": 404,
+                    "bytes_sent": 185,
+                    "referrer": "-",
+                    "user_agent": "gobuster/3.5.0"
+                }
+            }
+        },
+        {
+            "timestamp": "2026-12-17T09:02:40",
+            "rule_name": "SensitiveAccessAttempt",
+            "severity": "MEDIUM",
+            "source_ip": "192.0.2.77",
+            "user": "unknown_user",
+            "message": "Access attempt to sensitive resource/directory: /id_rsa (HTTP Status 404)",
+            "event_details": {
+                "timestamp": "2026-12-17T09:02:40",
+                "ip_address": "192.0.2.77",
+                "user": null,
+                "severity": "WARNING",
+                "event_type": "web",
+                "message": "Web request: GET /id_rsa - Status: 404",
+                "raw_line": "192.0.2.77 - - [17/Dec/2026:09:02:40 +0300] \"GET /id_rsa HTTP/1.1\" 404 185 \"-\" \"gobuster/3.5.0\"",
+                "extra": {
+                    "method": "GET",
+                    "path": "/id_rsa",
+                    "status_code": 404,
+                    "bytes_sent": 185,
+                    "referrer": "-",
+                    "user_agent": "gobuster/3.5.0"
+                }
+            }
+        },
+        {
+            "timestamp": "2026-12-17T09:02:40",
+            "rule_name": "SuspiciousErrorRate",
+            "severity": "MEDIUM",
+            "source_ip": "192.0.2.77",
+            "user": "unknown_user",
+            "message": "Excessive web server errors spikes from IP 192.0.2.77 (10 errors in 60s). Possible port/endpoint scanning.",
+            "event_details": {
+                "timestamp": "2026-12-17T09:02:40",
+                "ip_address": "192.0.2.77",
+                "user": null,
+                "severity": "WARNING",
+                "event_type": "web",
+                "message": "Web request: GET /id_rsa - Status: 404",
+                "raw_line": "192.0.2.77 - - [17/Dec/2026:09:02:40 +0300] \"GET /id_rsa HTTP/1.1\" 404 185 \"-\" \"gobuster/3.5.0\"",
+                "extra": {
+                    "method": "GET",
+                    "path": "/id_rsa",
+                    "status_code": 404,
+                    "bytes_sent": 185,
+                    "referrer": "-",
+                    "user_agent": "gobuster/3.5.0"
+                }
+            }
+        },
+        {
+            "timestamp": "2026-12-17T09:02:42",
+            "rule_name": "SensitiveAccessAttempt",
+            "severity": "MEDIUM",
+            "source_ip": "192.0.2.77",
+            "user": "unknown_user",
+            "message": "Access attempt to sensitive resource/directory: /shadow (HTTP Status 404)",
+            "event_details": {
+                "timestamp": "2026-12-17T09:02:42",
+                "ip_address": "192.0.2.77",
+                "user": null,
+                "severity": "WARNING",
+                "event_type": "web",
+                "message": "Web request: GET /shadow - Status: 404",
+                "raw_line": "192.0.2.77 - - [17/Dec/2026:09:02:42 +0300] \"GET /shadow HTTP/1.1\" 404 185 \"-\" \"gobuster/3.5.0\"",
+                "extra": {
+                    "method": "GET",
+                    "path": "/shadow",
+                    "status_code": 404,
+                    "bytes_sent": 185,
+                    "referrer": "-",
+                    "user_agent": "gobuster/3.5.0"
+                }
+            }
+        }
+    ]
+}

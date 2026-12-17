@@ -1,0 +1,22 @@
+Dec 17 08:36:43 sec-prod-srv01 systemd[1]: Started Session 128 of user root.
+Dec 17 08:41:43 sec-prod-srv01 sshd[10412]: Connection from 192.168.1.15 port 58921 on local_ip port 22
+Dec 17 08:41:43 sec-prod-srv01 sshd[10412]: Accepted password for nur from 192.168.1.15 port 58921 ssh2
+Dec 17 08:41:43 sec-prod-srv01 sshd[10412]: pam_unix(sshd:session): session opened for user nur by (uid=0)
+Dec 17 08:43:43 sec-prod-srv01 sudo:    nur : TTY=pts/1 ; PWD=/home/nur ; USER=root ; COMMAND=/usr/bin/apt-get update
+Dec 17 08:46:43 sec-prod-srv01 sudo:    nur : TTY=pts/1 ; PWD=/home/nur ; USER=root ; COMMAND=/usr/bin/cat /etc/shadow
+Dec 17 08:50:43 sec-prod-srv01 sshd[11200]: Accepted password for root from 198.51.100.80 port 41234 ssh2
+Dec 17 08:50:43 sec-prod-srv01 sshd[11200]: pam_unix(sshd:session): session opened for user root by (uid=0)
+Dec 17 09:00:44 sec-prod-srv01 sshd[12000]: Invalid user admin from 198.51.100.42 port 49120
+Dec 17 09:00:44 sec-prod-srv01 sshd[12000]: Failed password for invalid user admin from 198.51.100.42 port 49120 ssh2
+Dec 17 09:00:46 sec-prod-srv01 sshd[12001]: Failed password for invalid user admin from 198.51.100.42 port 49121 ssh2
+Dec 17 09:00:47 sec-prod-srv01 sshd[12002]: Failed password for invalid user admin from 198.51.100.42 port 49122 ssh2
+Dec 17 09:00:50 sec-prod-srv01 sshd[12003]: Invalid user admin from 198.51.100.42 port 49123
+Dec 17 09:00:50 sec-prod-srv01 sshd[12003]: Failed password for invalid user admin from 198.51.100.42 port 49123 ssh2
+Dec 17 09:00:51 sec-prod-srv01 sshd[12004]: Failed password for invalid user admin from 198.51.100.42 port 49124 ssh2
+Dec 17 09:00:53 sec-prod-srv01 sshd[12005]: Failed password for invalid user admin from 198.51.100.42 port 49125 ssh2
+Dec 17 09:00:54 sec-prod-srv01 sshd[12006]: Invalid user admin from 198.51.100.42 port 49126
+Dec 17 09:00:54 sec-prod-srv01 sshd[12006]: Failed password for invalid user admin from 198.51.100.42 port 49126 ssh2
+Dec 17 09:00:56 sec-prod-srv01 sshd[12007]: Failed password for invalid user admin from 198.51.100.42 port 49127 ssh2
+Dec 17 09:00:58 sec-prod-srv01 sshd[12010]: Accepted password for root from 198.51.100.42 port 49130 ssh2
+Dec 17 09:00:58 sec-prod-srv01 sshd[12010]: pam_unix(sshd:session): session opened for user root by (uid=0)
+Dec 17 09:15:58 sec-prod-srv01 sshd[10412]: pam_unix(sshd:session): session closed for user nur
