@@ -4,6 +4,12 @@
   A Python-based Security Information and Event Management (SIEM) tool
   for automated log analysis, threat detection, and security monitoring.
 </p>
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.x-blue?logo=python">
+  <img src="https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20macOS-green">
+  <img src="https://img.shields.io/badge/Domain-Cybersecurity-red">
+  <img src="https://img.shields.io/badge/Project-SIEM-orange">
+</p>
 ## 📌 Project Overview
 
 A modular, lightweight Security Information and Event Management (SIEM) log parser and threat detection engine written in Python. This tool parses authentication logs, web server logs, and general system logs to discover anomalies, audit access, and trigger real-time alerts.
